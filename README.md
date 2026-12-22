@@ -20,7 +20,7 @@ jobs:
   report:
     runs-on: ubuntu-latest
     steps:
-      - uses: Priyanshi507/orgcast-report@main
+      - uses: Priyanshi507/orgcast-report@v1.0.0
 ```
 
 Open the run in the Actions tab to read the report.
