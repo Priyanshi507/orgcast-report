@@ -168,6 +168,8 @@ def main():
     groups["by_agent"] = by
     world = None
     try:
+        if (os.environ.get("INPUT_COMPARE") or "true").lower() == "false":
+            raise RuntimeError("comparison turned off")
         with urllib.request.urlopen(urllib.request.Request(LEDGER, headers={"User-Agent": "orgcast-report"}), timeout=30) as r:
             led = json.loads(r.read())
         world = (led["cohorts"]["agents"] if (led["cohorts"]["agents"].get("all agents") or {}).get("scored") else led["retro"]["agents"])

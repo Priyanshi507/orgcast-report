@@ -22,6 +22,10 @@ inputs:
   output:
     description: Optional path to write the figures as JSON.
     required: false
+  compare:
+    description: Download the OrgCast Ledger's public figures to compare with (a plain GET that sends nothing about your repository). Set to "false" for no outside request.
+    required: false
+    default: "true"
 outputs:
   agent-pull-requests:
     description: Number of agent pull requests found.
@@ -37,4 +41,5 @@ runs:
         INPUT_DAYS: ${{ inputs.days }}
         INPUT_MAX_REVIEW_CHECKS: ${{ inputs.max-review-checks }}
         INPUT_OUTPUT: ${{ inputs.output }}
+        INPUT_COMPARE: ${{ inputs.compare }}
       run: python3 "${{ github.action_path }}/report.py"
